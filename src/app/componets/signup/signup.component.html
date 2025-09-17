@@ -1,0 +1,111 @@
+<div class="outer">
+ 
+<div class="container">
+ 
+<div class="row">
+ 
+<div class="offset-md-2 col-lg-5 col-md-7 offset-1g-4 offset-md-3">
+ 
+<div class="panel border bg-white">
+ 
+<div class="panel-heading">
+ 
+<h3 class="pt-3 font-weight-bold" style="text-align: center;">Sign Up</h3>
+ 
+</div>
+ 
+<div class="panel-body p-3">
+ 
+<form [formGroup]="signUpForm">
+ 
+<div class="form-group pt-3">
+ 
+<div class="input-field">
+ 
+<span class="fa fa-user p-2"></span>
+ 
+<input formControlName="userName" type="text" placeholder="Username">
+ 
+</div>
+ 
+</div>
+
+<div class="form-group pt-3">
+ 
+<div class="input-field">
+ 
+<span class="fa fa-user p-2"></span>
+ 
+<select  formControlName="Role" type="text" placeholder="Role">
+<option value="" disabled selected>Select role</option>
+  <option value="admin">Admin</option>
+  <option value="user">User</option>
+  <option value="manager">Manager</option>
+</select>
+ 
+</div>
+ 
+</div>
+
+<div class="form-group pt-3">
+ 
+<div class="input-field">
+ 
+<span class="fa fa-user p-2"></span>
+ 
+<select formControlName="MembershipType" type="text" placeholder="MembershipType">
+<option value="" disabled selected>Select Membership Type</option>
+  <option value="silver">Silver</option>
+  <option value="gold">Gold</option>
+  <option value="platinum">Platinum</option>
+</select>
+ 
+</div>
+ 
+</div>
+<div class="form-group pt-3">
+ 
+<div class="input-field">
+ 
+<span class="fa fa-user p-2"></span>
+ 
+<input formControlName="Email" type="text" placeholder="Email" (focus)="emailFocused=true" (blur)="emailFocused=false"/>
+
+</div>
+</div>
+ <small *ngIf="emailFocused" class="text-danger">Email should end with @gmail.com</small>
+<div class="form-group pt-3">
+ 
+<div class="input-field">
+ 
+<span class="fa fa-user p-2"></span>
+ 
+<input formControlName="CreatedAt" type="text" placeholder="CreatedAt">
+ 
+</div>
+ 
+</div>
+
+
+
+
+<div class="form-group pt-3">
+ 
+<div class="input-field">
+ 
+<span class="fa fa-lock p-2"></span>
+ 
+<input formControlName="passwordHash" [type]="type" placeholder="Password">
+<span (click)="hideShowPass()" class="fa {{eyeIcon}}"></span>
+ 
+</div>
+ 
+</div>
+<button (click)="onSignup()" type="submit" class="btn btn-primary btn-block mt-4 w-100">signup</button>
+<div class="text-center pt-4 text-muted">Already have account ?<a id="forget" routerLink="/login">Log in</a></div>
+</form>
+</div>
+</div>
+</div>
+</div>
+</div>
